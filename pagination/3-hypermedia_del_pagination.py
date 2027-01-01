@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Deletion-resilient hypermedia pagination."""
 import csv
-from typing import Any, Dict, List
+import math
+from typing import Dict, List
 
 
 class Server:
@@ -32,8 +33,7 @@ class Server:
             }
         return self.__indexed_dataset
 
-    def get_hyper_index(self, index: int = None,
-                        page_size: int = 10) -> Dict[str, Any]:
+    def get_hyper_index(self, index: int = None, page_size: int = 10) -> Dict:
         """Return a page starting at index, skipping any deleted rows."""
         indexed = self.indexed_dataset()
         index = 0 if index is None else index
